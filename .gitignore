@@ -1,0 +1,7 @@
+*.pem
+*.key
+*.p12
+*.conf
+*.ovpn
+.env*
+raw/
