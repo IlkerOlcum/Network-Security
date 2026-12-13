@@ -1,11 +1,13 @@
 # 04 · Source NAT (SNAT)
 
-**Translation pending verification**
+**Interface NAT enabled and egress tested**
 
-The forward traffic log showed Ubuntu sending NTP traffic through policy 1, `LAN-to-Internet`. The original source was `172.31.100.20`.
+I enabled NAT on LAN-to-Internet and selected **Use Outgoing Interface Address**. Source port translation was set to **When port conflicts**.
 
-## Validation
+Ubuntu reached an external IP and resolved a public hostname. Forward Traffic showed accepted ICMP and NTP sessions under policy 1. The log summary identifies the original source. A session detail would be needed to read the translated source directly.
 
-Check the NAT setting on policy 1 and compare the original and translated source fields in the same session. A policy hit alone leaves the translated address unknown.
+## Evidence
+
+![Policy 1 interface NAT and security profiles](evidence.jpg)
 
 [All FortiGate labs](../README.md)

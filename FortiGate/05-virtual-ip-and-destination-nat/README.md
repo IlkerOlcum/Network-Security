@@ -1,16 +1,13 @@
 # 05 · Virtual IP and destination NAT
 
-**HTTP DNAT confirmed**
+**SSH VIP and HTTP path documented**
 
-The client used the AWS public endpoint. On the FortiGate side, `VIP-Ubuntu-HTTP` translated the private WAN destination to Ubuntu.
+I used the WAN interface address as the external address of VIP-Ubuntu-SSH and mapped it to the private Ubuntu server. AWS handled the public address mapping before traffic reached port1.
 
-| Session field | Destination |
-|---|---|
-| Original | 172.31.27.38:8080 |
-| Translated | 172.31.100.20:8080 |
+Policy 2 selected the SSH VIP as its destination. The NAT switch on the inbound policy was off because the VIP handled destination translation and the policy did not need source translation. The Ubuntu security group allowed SSH from the test client.
 
-## Validation
+## Evidence
 
-The session detail shows a change in destination address with TCP port 8080 preserved. The Python web server returned the expected page.
+![SSH virtual IP and TCP forwarding](evidence.jpg)
 
 [All FortiGate labs](../README.md)

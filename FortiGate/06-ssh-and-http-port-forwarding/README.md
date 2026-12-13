@@ -1,16 +1,18 @@
 # 06 · SSH and HTTP port forwarding
 
-**HTTP verified, SSH mapping pending**
+**SSH login and HTTP response verified**
 
-I compared the two inbound services using their policy IDs. HTTP used policy 3 and SSH used policy 2.
-
-| Service | External port | Internal port | Evidence |
+| Service | WAN TCP port | Ubuntu TCP port | Result |
 |---|---|---|---|
-| HTTP | 8080 | 8080 | Translated session and HTTP 200 |
-| SSH | Pending | Pending | Policy 2 traffic |
+| SSH | 2222 | 22 | Authenticated Ubuntu shell |
+| HTTP | 8080 | 8080 | Expected test page |
 
-## Validation
+The SSH session identified Ubuntu 24.04.5 LTS and the private server interface. The SSH service and Ubuntu security group support the internal port mapping. The VIP screenshot ends before the mapped port field.
 
-For SSH, compare the VIP port fields with a translated session before recording the port pair. A policy hit does not establish a successful login.
+For HTTP, I bound a Python server to the private interface. The external client returned the exact page text `FortiGate IPS Test Server`.
+
+## Evidence
+
+![Ubuntu login banner after SSH authentication](evidence.jpg)
 
 [All FortiGate labs](../README.md)

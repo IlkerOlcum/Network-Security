@@ -1,15 +1,20 @@
 # 10 · Traffic logs and troubleshooting
 
-**HTTP path verified**
+**ICMP, DNS and policy hits checked**
 
-I used three records to trace one request.
+I checked each segment separately before interpreting application errors.
 
-1. The client received HTTP 200 and the expected page from Ubuntu.
-2. The forward traffic log linked policy 3 to the translated destination `172.31.100.20:8080`.
-3. For the separate timeout, I checked the IPS log for a matching event.
+| Check | Observation | What it establishes |
+|---|---|---|
+| FortiGate to Ubuntu | 3 replies out of 3, 0.5 ms average | LAN reachability |
+| Ubuntu to an external IP | 2 replies out of 2 before interruption | Outbound connectivity |
+| Ubuntu to a hostname | Resolved and received replies | DNS and IP reachability |
+| Forward Traffic | ICMP and NTP on policy 1, SSH on policy 2 | Matching firewall rules |
 
-## Validation
+For a timeout, I compare the session time and policy ID with the security event. The action field distinguishes detection from a drop.
 
-The baseline confirms end-to-end HTTP connectivity. The timeout remains unexplained until a matching event establishes the action taken. For repeat tests, record the client timestamp and correlate it with the policy, session and signature fields.
+## Evidence
+
+![FortiGate ping results](evidence.jpg)
 
 [All FortiGate labs](../README.md)

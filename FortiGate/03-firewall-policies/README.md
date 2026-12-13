@@ -1,17 +1,19 @@
 # 03 · Firewall policies
 
-**Policy hits observed**
+**Inbound and outbound rules documented**
 
-| ID | Policy | Observed traffic |
-|---|---|---|
-| 1 | LAN-to-Internet | Outbound NTP |
-| 2 | WAN-to-Ubuntu-SSH | SSH |
-| 3 | WAN-to-Ubuntu-HTTP | HTTP on TCP 8080 |
+I used the interface pair and policy ID to distinguish outbound sessions from published services.
 
-I restricted policy 3 to `KALI-PUBLIC-IP`, selected `VIP-Ubuntu-HTTP` as the destination and enabled logging for all sessions. The service was `TCP-8080`.
+| ID | Direction | Source | Destination | Service |
+|---|---|---|---|---|
+| 1 | LAN to WAN | LAN-SUBNET | All | ALL |
+| 2 | WAN to LAN | Kali client | VIP-Ubuntu-SSH | SSH |
+| 3 | WAN to LAN | Kali client | VIP-Ubuntu-HTTP | TCP 8080 |
 
-## Validation
+All three rules accepted matching traffic. The broad outbound rule was a lab baseline. Its position matters for the group rules in [lab 13](../13-fsso/README.md).
 
-The forward traffic log separates SSH and HTTP by policy ID. The HTTP session matched policy 3.
+## Evidence
+
+![Inbound SSH and HTTP policies](evidence.jpg)
 
 [All FortiGate labs](../README.md)

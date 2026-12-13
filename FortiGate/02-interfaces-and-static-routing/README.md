@@ -1,16 +1,18 @@
-# 02 · Interfaces and static routing
+# 02 · Interfaces and AWS routing
 
-**Interfaces recorded, route table pending**
+**LAN default route active**
 
-| Interface | Role | Address or subnet |
+I matched the WAN and LAN interfaces to their AWS subnets and separate security groups.
+
+| Interface | Subnet size | Administrative access |
 |---|---|---|
-| port1 | WAN | 172.31.27.38 |
-| port2 | LAN | 172.31.100.0/24 |
+| port1 · WAN | /20 | Ping, HTTPS, SSH |
+| port2 · LAN | /24 | Ping |
 
-Ubuntu uses `172.31.100.20` on the LAN. Policy 3 carries inbound HTTP from port1 to port2.
+The private subnet was explicitly associated with FortiGate-LAN-RT. Its active default route targeted the LAN network interface of FortiGate. The VPC route remained local. This verifies the AWS routing decision. The FortiOS routing table is a separate check.
 
-## Validation
+## Evidence
 
-The HTTP session demonstrates a working path. To identify any static routes, check the active routing table for the destination prefix, route source, next hop and outgoing interface.
+![WAN and LAN interface roles](evidence.jpg)
 
 [All FortiGate labs](../README.md)

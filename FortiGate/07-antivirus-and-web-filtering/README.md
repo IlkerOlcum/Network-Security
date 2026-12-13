@@ -1,11 +1,21 @@
 # 07 · Antivirus and web filtering
 
-**Profile review only**
+**EICAR blocked and URL actions verified**
 
-The `LAB-WEBFILTER` editor showed flow-based inspection. Static URL filtering was enabled and the URL table was empty in the captured view.
+I applied LAB-ANTIVIRUS and deep inspection to policy 1. The first HTTPS request failed certificate verification with curl error 60. A separate request continued despite the trust error and ended with a reset. The Antivirus event confirmed the block.
 
-## Validation
+| Time on 13 Dec 2026 | Test | Logged action |
+|---|---|---|
+| 13:03:03 | EICAR_TEST_FILE over HTTPS | Blocked |
+| 13:25:14 | Facebook · wildcard Block | Blocked |
+| 13:26:04 | Wikipedia · wildcard Monitor | Passthrough |
 
-For web filtering, record the URL entry, its action, the policy assignment and the matching event. Antivirus verification also needs the profile settings, the assigned policy and a corresponding antivirus event. Both enforcement results remain open.
+I added LAB-WEBFILTER to the same policy for the URL tests. Both events came from the private Ubuntu host.
+
+## Evidence
+
+![EICAR antivirus block](evidence.jpg)
+
+![Web Filter block and passthrough events](web-filter.jpg)
 
 [All FortiGate labs](../README.md)

@@ -1,11 +1,18 @@
 # 09 · Custom IPS signatures
 
-**Alert reported, correlation pending**
+**Critical drop confirmed**
 
-The custom signature `LAB.HTTP.Test` looked for the harmless marker `FORTIGATE-IPS-TEST` in the HTTP URI. This isolates the custom rule from the built-in signature reviewed in lab 08.
+I used a harmless URI marker to distinguish the custom rule LAB.HTTP.Test from built-in HTTP signatures. The IPS-KALI-LAB sensor capture shows Monitor with packet logging enabled.
 
-## Validation
+| FortiGate time | Action | Interpretation |
+|---|---|---|
+| 11 Dec 2026 17:15:41 | detected | Critical event, signature name outside the visible detail |
+| 13 Dec 2026 14:06:56 | dropped | Critical event explicitly names LAB.HTTP.Test |
 
-The client timed out after ten seconds. A critical event was reported afterward. Compare its signature name, timestamp, action and policy ID with the request before attributing the timeout to IPS.
+The client established TCP and sent the request, then received zero bytes in ten seconds. The named event establishes a drop. The client capture lacks a timestamp for an exact session match.
+
+## Evidence
+
+![Critical LAB.HTTP.Test event with dropped action](evidence.jpg)
 
 [All FortiGate labs](../README.md)

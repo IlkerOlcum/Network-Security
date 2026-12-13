@@ -1,16 +1,30 @@
 # FortiGate on AWS
 
-The HTTP test follows a request from Kali through a FortiGate VIP to a private Ubuntu server. The notes below separate observed results from open verification steps. Screenshots are pending review.
+I used a two-interface firewall to inspect outbound HTTPS, publish private services and test identity-based access. The status column records what each test demonstrated.
+
+```mermaid
+flowchart TD
+ K[Kali test client] -->|SSH and HTTP| W[FortiGate WAN]
+ W -->|VIP and inbound policy| L[FortiGate LAN]
+ L --> U[Private Ubuntu server]
+ L -->|LDAP STARTTLS| D[Domain controller]
+ U -->|Outbound HTTPS| F[Policy 1 and deep inspection]
+ F --> A[Antivirus events]
+ F --> B[Web filter events]
+```
 
 | Lab | Topic | Status |
 |---|---|---|
-| 01 | [AWS deployment](01-aws-deployment/README.md) | Topology documented |
-| 02 | [Interfaces and static routing](02-interfaces-and-static-routing/README.md) | Interfaces recorded, route table pending |
-| 03 | [Firewall policies](03-firewall-policies/README.md) | Policy hits observed |
-| 04 | [Source NAT (SNAT)](04-source-nat-snat/README.md) | Translation pending verification |
-| 05 | [Virtual IP and destination NAT](05-virtual-ip-and-destination-nat/README.md) | HTTP DNAT confirmed |
-| 06 | [SSH and HTTP port forwarding](06-ssh-and-http-port-forwarding/README.md) | HTTP verified, SSH mapping pending |
-| 07 | [Antivirus and web filtering](07-antivirus-and-web-filtering/README.md) | Profile review only |
-| 08 | [Intrusion prevention system](08-intrusion-prevention-system/README.md) | Sensor checked, built-in detection unconfirmed |
-| 09 | [Custom IPS signatures](09-custom-ips-signatures/README.md) | Alert reported, correlation pending |
-| 10 | [Traffic logs and troubleshooting](10-traffic-logs-and-troubleshooting/README.md) | HTTP path verified |
+| 01 | [AWS deployment](01-aws-deployment/README.md) | FortiGate VM running |
+| 02 | [Interfaces and AWS routing](02-interfaces-and-static-routing/README.md) | LAN default route active |
+| 03 | [Firewall policies](03-firewall-policies/README.md) | Inbound and outbound rules documented |
+| 04 | [Source NAT (SNAT)](04-source-nat-snat/README.md) | Interface NAT enabled and egress tested |
+| 05 | [Virtual IP and destination NAT](05-virtual-ip-and-destination-nat/README.md) | SSH VIP and HTTP path documented |
+| 06 | [SSH and HTTP port forwarding](06-ssh-and-http-port-forwarding/README.md) | SSH login and HTTP response verified |
+| 07 | [Antivirus and web filtering](07-antivirus-and-web-filtering/README.md) | EICAR blocked and URL actions verified |
+| 08 | [Intrusion prevention system](08-intrusion-prevention-system/README.md) | Sensor applied, SQL match unverified |
+| 09 | [Custom IPS signatures](09-custom-ips-signatures/README.md) | Critical drop confirmed |
+| 10 | [Traffic logs and troubleshooting](10-traffic-logs-and-troubleshooting/README.md) | ICMP, DNS and policy hits checked |
+| 11 | [Site-to-site IPsec VPN](11-site-to-site-ipsec/README.md) | Site B VPC created, wizard reviewed |
+| 12 | [Active Directory and LDAP](12-active-directory-ldap/README.md) | Domain membership and STARTTLS verified |
+| 13 | [FSSO and identity-based policies](13-fsso/README.md) | Groups configured, enforcement unverified |

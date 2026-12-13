@@ -1,21 +1,15 @@
 # 01 · AWS deployment
 
-**Topology documented**
+**FortiGate VM running**
 
-I deployed a two-interface FortiGate VM in VPC `172.31.0.0/16`. The client ran Kali Linux and the private Ubuntu host served a test page on TCP 8080.
+I deployed FortiOS 8.0.3 in NAT mode on a c6in.large instance in Frankfurt. The dashboard showed two vCPUs and 4 GiB of RAM. Ubuntu and DC01 ran on private instances without public IPv4 addresses.
 
-```mermaid
-flowchart TD
- K[Kali client] -->|Public endpoint| W[FortiGate port1]
- W --> P{Policy 3 and HTTP VIP}
- P -->|Allowed| L[FortiGate port2]
- L --> U[Ubuntu web server]
- P -.->|Session details| F[Forward traffic log]
- P -.->|Signature match| I[IPS event log]
-```
+## Management access
 
-## Validation
+The initial WAN security group limited SSH and HTTPS to one administrator address. I added a separate inbound rule for the forwarded SSH service. The LAN security group accepted traffic from the private subnet.
 
-The expected page returned through the public endpoint. The session details in lab 05 identify the internal destination.
+## Evidence
+
+![FortiGate VM resources and firmware](evidence.jpg)
 
 [All FortiGate labs](../README.md)
