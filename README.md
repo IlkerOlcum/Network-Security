@@ -1,6 +1,6 @@
 # Network Security
 
-[Browse all 13 FortiGate labs and screenshots](FortiGate/README.md)
+[Browse all 8 FortiGate labs and screenshots](FortiGate/README.md)
 
 ## FortiGate on AWS
 
@@ -43,3 +43,15 @@ The dotted line shows the proposed VPN. I created the Site B VPC and reviewed th
 | Web filtering | I configured Facebook to Block and Wikipedia to Monitor. The event log showed Blocked and Passthrough respectively. |
 | Intrusion prevention | I tested a custom HTTP signature with a harmless marker. FortiGate logged a critical event for `LAB.HTTP.Test` with the action `dropped`. I could not verify a separate match for the built-in SQL signature. |
 | Active Directory | I verified domain membership, tested LDAP over STARTTLS and browsed directory users from FortiGate. |
+
+
+## Course labs
+
+- [Lesson 02: Logging and Monitoring](FortiGate/02-logging-and-monitoring/README.md)
+- [Lesson 03: Firewall Policies and NAT](FortiGate/03-firewall-policies-and-nat/README.md)
+- [Lesson 04: Routing](FortiGate/04-routing/README.md)
+- [Lesson 06: Fortinet Single Sign-On](FortiGate/06-fortinet-single-sign-on/README.md)
+- [Lesson 08: Antivirus](FortiGate/08-antivirus/README.md)
+- [Lesson 09: Web Filtering](FortiGate/09-web-filtering/README.md)
+- [Lesson 10: Intrusion Prevention and Application Control](FortiGate/10-intrusion-prevention-and-application-control/README.md)
+- [Lesson 11: IPsec VPN](FortiGate/11-ipsec-vpn/README.md)
