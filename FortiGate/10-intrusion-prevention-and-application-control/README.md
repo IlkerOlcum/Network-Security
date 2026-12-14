@@ -10,33 +10,35 @@ I wanted to verify that an IPS signature could drop a request to an otherwise re
 
 Kali reached Ubuntu through the HTTP VIP on TCP 8080. I had already retrieved the [baseline page](../03-firewall-policies-and-nat/README.md) through policy 3.
 
-## Review the custom signature
+## My first approach with the built-in SQL injection signature
 
-I compared the signature catalog with the action configured in my monitoring sensor.
+I initially planned to trigger FortiGate’s built-in `HTTP.URI.SQL.Injection` signature and verify the Block action in the IPS log.
 
-![10 Intrusion Prevention and Application Control · 1](screenshots/01.webp)
+![10 Intrusion Prevention and Application Control · 1](screenshots/03.webp)
 
-**1.** I added LAB.HTTP.Test to IPS-KALI-LAB in Monitor mode and enabled logging to observe matches during testing.
+**1.** I configured a blocking filter in LAB-IPS-WEBSERVER for HTTP signatures targeting servers.
 
-![10 Intrusion Prevention and Application Control · 2](screenshots/02.webp)
+![10 Intrusion Prevention and Application Control · 2](screenshots/04.webp)
 
-**2.** I checked the signature catalog and found my custom HTTP signature listed with the default action Pass.
+**2.** I looked up HTTP.URI.SQL.Injection in the signature database and checked its High severity, Server target and Block action.
 
-## Review server protection settings
+![10 Intrusion Prevention and Application Control · 3](screenshots/05.webp)
 
-I checked the HTTP filter and a built-in SQL injection signature separately from my custom marker test.
+**3.** I reviewed the explicit Block setting for the SQL injection signature. I did not capture a matching SQL event.
 
-![10 Intrusion Prevention and Application Control · 3](screenshots/03.webp)
+## Why I switched to a custom HTTP signature
 
-**3.** I configured a blocking filter in LAB-IPS-WEBSERVER for HTTP signatures targeting servers.
+My Python web server served a static page. I considered setting up a SQL server and building a web application that queried it, but that would have added a lot of setup for a simple IPS check. I wanted a repeatable way to verify what FortiGate did with a matching request.
 
-![10 Intrusion Prevention and Application Control · 4](screenshots/04.webp)
+I created `LAB.HTTP.Test` to match a harmless marker in the URL. That let me use the same web server and compare a normal request with one containing `FORTIGATE-IPS-TEST`.
 
-**4.** I looked up HTTP.URI.SQL.Injection in the signature database and checked its High severity, Server target and Block action.
+![10 Intrusion Prevention and Application Control · 4](screenshots/01.webp)
 
-![10 Intrusion Prevention and Application Control · 5](screenshots/05.webp)
+**4.** I added LAB.HTTP.Test to IPS-KALI-LAB in Monitor mode and enabled logging to observe matches during testing.
 
-**5.** I reviewed the explicit Block setting for the SQL injection signature. I did not capture a matching SQL event.
+![10 Intrusion Prevention and Application Control · 5](screenshots/02.webp)
+
+**5.** I checked the signature catalog and found my custom HTTP signature listed with the default action Pass.
 
 ## Check which policy inspects the request
 
@@ -64,4 +66,4 @@ I used a harmless marker in the URL and checked the IPS action after the request
 
 ## Results
 
-The normal page loaded, while the marker request timed out. The **dropped** action for **LAB.HTTP.Test** confirmed that IPS intervened. The SQL signature screenshots show configuration only.
+The normal page loaded, while the marker request timed out. The **dropped** action for **LAB.HTTP.Test** confirmed that IPS intervened.
