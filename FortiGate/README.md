@@ -1,4 +1,8 @@
-# FortiGate on AWS
+# FortiGate labs
+
+I used FortiOS 8.0.3 in NAT mode with port1 facing the WAN and port2 serving the private LAN. I hosted the lab on AWS. [View the topology and test results](../README.md).
+
+## Course labs
 
 - [Lesson 02: Logging and Monitoring](02-logging-and-monitoring/README.md)
 - [Lesson 03: Firewall Policies and NAT](03-firewall-policies-and-nat/README.md)
@@ -9,7 +13,11 @@
 - [Lesson 10: Intrusion Prevention and Application Control](10-intrusion-prevention-and-application-control/README.md)
 - [Lesson 11: IPsec VPN](11-ipsec-vpn/README.md)
 
-## AWS deployment
+## Lab environment
+
+<details>
+<summary>View the eight setup screenshots</summary>
+
 
 ![FortiGate on AWS · 1](screenshots/01.webp)
 
@@ -43,3 +51,5 @@
 
 **8.** I placed the Ubuntu server at 172.31.100.20 on the private LAN and verified that it had no public IPv4 address.
 
+
+</details>

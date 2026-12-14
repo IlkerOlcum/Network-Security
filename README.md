@@ -1,19 +1,10 @@
-# Network Security
+# FortiGate Network Security Labs
 
-[Browse all 8 FortiGate labs and screenshots](FortiGate/README.md)
+I configured a FortiGate VM to control access to a private Ubuntu server. I tested inbound SSH and HTTP from Kali, inspected outbound HTTPS traffic and checked FortiGate logs to see how the firewall handled each request. I also connected FortiGate to Active Directory and designed a site-to-site IPsec VPN.
 
-## FortiGate on AWS
+**[Start with Firewall Policies and NAT](FortiGate/03-firewall-policies-and-nat/README.md)** to follow a connection through the firewall, or [browse all eight labs](FortiGate/README.md).
 
-I built this lab in AWS Frankfurt to see how a firewall handles traffic in both directions. I wanted to reach a private Ubuntu server from an external Kali Linux client, inspect outbound HTTPS traffic and verify each decision in FortiGate logs.
-
-### How I built the lab
-
-1. **AWS network.** I configured separate WAN and LAN subnets in a VPC. I created security groups for each side and restricted SSH and HTTPS management access to a single source address.
-2. **Firewall.** I deployed a Fortinet FortiGate VM on EC2, attached two network interfaces and configured FortiOS 8.0.3 in NAT mode. I assigned port1 to the WAN and port2 to the LAN.
-3. **Private hosts.** I deployed Ubuntu and a Windows domain controller without public IPv4 addresses. I associated the LAN subnet with a route table whose default route points to the FortiGate LAN interface.
-4. **Traffic policies.** I enabled source NAT for outbound traffic. For inbound connections from my test client, I created separate virtual IPs and firewall policies for SSH and HTTP.
-
-### Lab topology
+## Lab topology
 
 ```mermaid
 flowchart TD
@@ -33,7 +24,7 @@ flowchart TD
 
 The dotted line shows the proposed VPN. I created the Site B VPC and reviewed the IKEv2 configuration in the wizard. I stopped before deploying a second gateway or testing tunnel traffic.
 
-### What I tested
+## What I tested
 
 | Test | What I observed |
 |---|---|
