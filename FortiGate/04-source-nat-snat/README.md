@@ -10,4 +10,10 @@ Ubuntu reached an external IP and resolved a public hostname. Forward Traffic sh
 
 ![Policy 1 interface NAT and security profiles](evidence.jpg)
 
+### Additional screenshots
+
+Ubuntu ping results for a numeric destination and a DNS name.
+
+![Ubuntu ping results for a numeric destination and a DNS name](gallery.jpg)
+
 [All FortiGate labs](../README.md)

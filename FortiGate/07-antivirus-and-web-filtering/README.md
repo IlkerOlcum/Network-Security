@@ -18,4 +18,10 @@ I added LAB-WEBFILTER to the same policy for the URL tests. Both events came fro
 
 ![Web Filter block and passthrough events](web-filter.jpg)
 
+### Additional screenshots
+
+Antivirus policy, certificate verification failure, connection reset and static URL filter entries.
+
+![Antivirus policy, certificate verification failure, connection reset and static URL filter entries](gallery.jpg)
+
 [All FortiGate labs](../README.md)

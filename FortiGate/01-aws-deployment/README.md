@@ -12,4 +12,10 @@ The initial WAN security group limited SSH and HTTPS to one administrator addres
 
 ![FortiGate VM resources and firmware](evidence.jpg)
 
+### Additional screenshots
+
+EC2 setup, instance states and the WAN and LAN security group rules.
+
+![EC2 setup, instance states and the WAN and LAN security group rules](gallery.jpg)
+
 [All FortiGate labs](../README.md)

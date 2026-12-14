@@ -10,4 +10,10 @@ The test returned HTTP 200. No event shown names that built-in signature. The se
 
 ![Policy 3 IPS sensor and session logging](evidence.jpg)
 
+### Additional screenshots
+
+Policy 3 inspection settings, HTTP filter and built-in SQL signature selection.
+
+![Policy 3 inspection settings, HTTP filter and built-in SQL signature selection](gallery.jpg)
+
 [All FortiGate labs](../README.md)

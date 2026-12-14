@@ -15,4 +15,10 @@ The private subnet was explicitly associated with FortiGate-LAN-RT. Its active d
 
 ![WAN and LAN interface roles](evidence.jpg)
 
+### Additional screenshots
+
+Subnet availability, network interfaces, source and destination check dialog, route status and subnet association.
+
+![Subnet availability, network interfaces, source and destination check dialog, route status and subnet association](gallery.jpg)
+
 [All FortiGate labs](../README.md)

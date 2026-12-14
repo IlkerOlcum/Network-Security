@@ -16,4 +16,10 @@ All three rules accepted matching traffic. The broad outbound rule was a lab bas
 
 ![Inbound SSH and HTTP policies](evidence.jpg)
 
+### Additional screenshots
+
+Outbound policy editor, initial NAT policy and inbound SSH rule.
+
+![Outbound policy editor, initial NAT policy and inbound SSH rule](gallery.jpg)
+
 [All FortiGate labs](../README.md)

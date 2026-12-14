@@ -15,4 +15,10 @@ The client established TCP and sent the request, then received zero bytes in ten
 
 ![Critical LAB.HTTP.Test event with dropped action](evidence.jpg)
 
+### Additional screenshots
+
+Monitor settings, custom signature list, earlier detection and the client timeout.
+
+![Monitor settings, custom signature list, earlier detection and the client timeout](gallery.jpg)
+
 [All FortiGate labs](../README.md)

@@ -10,4 +10,10 @@ Policy 2 selected the SSH VIP as its destination. The NAT switch on the inbound 
 
 ![SSH virtual IP and TCP forwarding](evidence.jpg)
 
+### Additional screenshots
+
+AWS inbound rules for the WAN interface and the private Ubuntu host.
+
+![AWS inbound rules for the WAN interface and the private Ubuntu host](gallery.jpg)
+
 [All FortiGate labs](../README.md)

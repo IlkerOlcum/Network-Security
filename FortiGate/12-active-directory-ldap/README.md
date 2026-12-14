@@ -14,4 +14,16 @@ The Certificate toggle was off in the captured configuration. The successful con
 
 Active Directory organizational units and successful LDAP connectivity over STARTTLS. Identifying fields are masked.
 
+### Additional screenshots
+
+EC2 status, domain membership, certificate creation, CA import and directory browser.
+
+![EC2 status, domain membership, certificate creation, CA import and directory browser](gallery.jpg)
+
+### Domain controller services
+
+I confirmed that Active Directory Web Services, DNS, Netlogon and Active Directory Domain Services were running on the domain controller.
+
+![PowerShell service status](services.jpg)
+
 [All FortiGate labs](../README.md)

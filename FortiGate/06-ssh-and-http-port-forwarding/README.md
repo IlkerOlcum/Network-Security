@@ -15,4 +15,10 @@ For HTTP, I bound a Python server to the private interface. The external client 
 
 ![Ubuntu login banner after SSH authentication](evidence.jpg)
 
+### Additional screenshots
+
+Ubuntu HTTP listener, test page response, SSH service identification and accepted SSH sessions.
+
+![Ubuntu HTTP listener, test page response, SSH service identification and accepted SSH sessions](gallery.jpg)
+
 [All FortiGate labs](../README.md)

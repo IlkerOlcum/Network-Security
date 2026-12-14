@@ -17,4 +17,10 @@ For a timeout, I compare the session time and policy ID with the security event.
 
 ![FortiGate ping results](evidence.jpg)
 
+### Additional screenshots
+
+Forward traffic results for ICMP, NTP and SSH by policy ID.
+
+![Forward traffic results for ICMP, NTP and SSH by policy ID](gallery.jpg)
+
 [All FortiGate labs](../README.md)

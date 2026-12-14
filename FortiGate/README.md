@@ -40,10 +40,6 @@ The dotted line shows the proposed VPN. I created the Site B VPC and reviewed th
 | Intrusion prevention | I tested a custom HTTP signature with a harmless marker. FortiGate logged a critical event for `LAB.HTTP.Test` with the action `dropped`. I could not verify a separate match for the built-in SQL signature. |
 | Active Directory | I verified domain membership, tested LDAP over STARTTLS and browsed directory users from FortiGate. |
 
-## What I found while troubleshooting
-
-I configured different web access rules for IT and HR. When I reviewed the policy list, I noticed that a general LAN permit appeared above both group rules. It could accept traffic before FortiGate evaluated the group conditions. The FSSO connector also showed a down status, so group-based enforcement remains unverified.
-
 ## Lab guide
 
 | Lab | Topic | Status |
@@ -61,4 +57,3 @@ I configured different web access rules for IT and HR. When I reviewed the polic
 | 11 | [Site-to-site IPsec VPN](11-site-to-site-ipsec/README.md) | Site B VPC created, wizard reviewed |
 | 12 | [Active Directory and LDAP](12-active-directory-ldap/README.md) | Domain membership and STARTTLS verified |
 | 13 | [FSSO and identity-based policies](13-fsso/README.md) | Groups configured, enforcement unverified |
-

@@ -17,4 +17,10 @@ The review proposed local and remote address groups, Phase 1 and Phase 2 interfa
 
 ![VPN wizard review of proposed objects](evidence.jpg)
 
+### Additional screenshots
+
+Site B VPC status, IKEv2 settings and proposed remote network.
+
+![Site B VPC status, IKEv2 settings and proposed remote network](gallery.jpg)
+
 [All FortiGate labs](../README.md)

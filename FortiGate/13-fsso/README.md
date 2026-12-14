@@ -18,4 +18,10 @@ The first rule can match LAN web traffic before either identity rule. To verify 
 
 FSSO groups and LAN-to-WAN policy order with HTTP and HTTPS actions. Identifying fields are masked.
 
+### Additional screenshots
+
+Connector status and selection of two directory groups.
+
+![Connector status and selection of two directory groups](gallery.jpg)
+
 [All FortiGate labs](../README.md)
