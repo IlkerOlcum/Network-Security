@@ -42,7 +42,11 @@
 
 **10.** I selected IT-Users and HR-Users from the directory for the group mappings.
 
+![06 Fortinet Single Sign-On · 11](screenshots/11.webp)
+
 **11.** I mapped the directory groups to FSSO-IT and FSSO-HR so I could reference them in firewall policies.
+
+![06 Fortinet Single Sign-On · 12](screenshots/12.webp)
 
 **12.** I configured policy 4 to allow IT web access and policy 5 to deny HR web access. This view documents the rules I configured. I did not capture a signed-in user test.
 

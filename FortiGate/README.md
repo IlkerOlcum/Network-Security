@@ -19,6 +19,8 @@
 
 **2.** I checked that the c6in.large instance was running and noted its initial WAN address.
 
+![FortiGate on AWS · 3](screenshots/03.webp)
+
 **3.** I reviewed the EC2 metadata settings and confirmed that the instance required IMDSv2.
 
 ![FortiGate on AWS · 4](screenshots/04.webp)

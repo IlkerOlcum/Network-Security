@@ -34,9 +34,15 @@
 
 **8.** I compared both active interfaces against the AWS subnet masks and reviewed the administrative access settings on each.
 
+![04 Routing · 9](screenshots/09.webp)
+
 **9.** I sent three pings from FortiGate to Ubuntu and received all three replies. The average round trip was about 0.5 ms.
 
+![04 Routing · 10](screenshots/10.webp)
+
 **10.** I tested outbound connectivity from Ubuntu using 1.1.1.1 and received two replies before stopping the test.
+
+![04 Routing · 11](screenshots/11.webp)
 
 **11.** I repeated the check using google.com to verify that Ubuntu could resolve a hostname before sending ICMP traffic.
 
