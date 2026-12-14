@@ -8,16 +8,10 @@ I issued a domain controller certificate from the lab root CA and imported the C
 
 The Certificate toggle was off in the captured configuration. The successful connection alone does not demonstrate certificate validation or an FSSO sign-on.
 
-## Directory lookup
+## Lab screenshots
 
-```mermaid
-flowchart TD
- F[FortiGate] -->|STARTTLS on TCP 389| D[Domain controller]
- D -->|Search results| U[Directory users found]
- D --- A[HR organizational unit]
- D --- B[IT organizational unit]
-```
+![Active Directory organizational units and successful LDAP connectivity over STARTTLS](evidence.png)
 
-The connection test succeeded. The directory lookup and the Windows domain membership check tested separate parts of the setup.
+Active Directory organizational units and successful LDAP connectivity over STARTTLS. Identifying fields are masked.
 
 [All FortiGate labs](../README.md)
