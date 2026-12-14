@@ -43,7 +43,3 @@ The dotted line shows the proposed VPN. I created the Site B VPC and reviewed th
 | Web filtering | I configured Facebook to Block and Wikipedia to Monitor. The event log showed Blocked and Passthrough respectively. |
 | Intrusion prevention | I tested a custom HTTP signature with a harmless marker. FortiGate logged a critical event for `LAB.HTTP.Test` with the action `dropped`. I could not verify a separate match for the built-in SQL signature. |
 | Active Directory | I verified domain membership, tested LDAP over STARTTLS and browsed directory users from FortiGate. |
-
-## [Cisco Packet Tracer checks](Cisco/README.md)
-
-ACLs, DHCP client settings, port security and DHCP snooping.
