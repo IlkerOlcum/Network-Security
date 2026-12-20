@@ -1,3 +1,5 @@
+![Network Security — project cover](assets/cover.jpg)
+
 # FortiGate Network Security Labs
 
 I configured a FortiGate VM to control access to a private Ubuntu server. I tested inbound SSH and HTTP from Kali, inspected outbound HTTPS traffic and checked FortiGate logs to see how the firewall handled each request. I also connected FortiGate to Active Directory and designed a site-to-site IPsec VPN.
